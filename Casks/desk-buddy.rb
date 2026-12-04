@@ -13,12 +13,13 @@ cask "desk-buddy" do
   end
 
   auto_updates true
+  depends_on :macos
 
   app "Desk Buddy.app"
 
-  uninstall quit:       "dev.deskbuddy.pet",
-            launchctl:  "Desk Buddy",
-            delete:     "~/Library/LaunchAgents/Desk Buddy.plist"
+  uninstall launchctl: "Desk Buddy",
+            quit:      "dev.deskbuddy.pet",
+            delete:    "~/Library/LaunchAgents/Desk Buddy.plist"
 
   zap trash: [
     "~/Library/Caches/dev.deskbuddy.pet",
